@@ -1,0 +1,16 @@
+{
+  "title": "Hinterkaifeck",
+  "snow": true,
+  "snow_count": 110,
+  "beats": [
+    {"start": 0.0,  "end": 2.5,  "text": "March 1922.",                                "scale": 3.0, "hero": true},
+    {"start": 2.5,  "end": 6.0,  "text": "A Bavarian farmer\nfound footprints\nin the snow.", "scale": 1.4},
+    {"start": 6.0,  "end": 8.5,  "text": "They led TO\nhis farmhouse.",                "scale": 1.6},
+    {"start": 8.5,  "end": 11.0, "text": "None led away.",                              "scale": 1.8, "color": [1.0, 0.85, 0.75], "hero": true, "impact": true},
+    {"start": 11.0, "end": 13.0, "text": "Six days later,",                             "scale": 1.5},
+    {"start": 13.0, "end": 16.5, "text": "all six people\non the farm\nwere dead.",     "scale": 1.5, "impact": true},
+    {"start": 16.5, "end": 19.5, "text": "The killer stayed\nfor a week.",              "scale": 1.5},
+    {"start": 19.5, "end": 22.5, "text": "He fed the cattle.\nHe cooked meals.",        "scale": 1.4},
+    {"start": 22.5, "end": 25.0, "text": "He was never caught.",                        "scale": 1.7, "color": [1.0, 0.85, 0.75], "hero": true, "impact": true}
+  ]
+}

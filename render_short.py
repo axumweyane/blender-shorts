@@ -264,19 +264,22 @@ def main():
     if data.get("snow", True):
         add_snow_field(scene, count=data.get("snow_count", 90))
 
-    max_w = frame_width(w, h) * SAFE_WIDTH_FRACTION
+    wide_max = frame_width(w, h, ORTHO_SCALE_WIDE) * SAFE_WIDTH_FRACTION
+    hero_max = frame_width(w, h, ORTHO_SCALE_HERO) * SAFE_WIDTH_FRACTION
 
-    # Track shake state across beats so two consecutive impacts don't fight each other
     shake_seed = 0
     for beat in data["beats"]:
         frame_in = int(beat["start"] * a.fps)
         frame_out = int(beat["end"] * a.fps)
+        beat_max = hero_max if beat.get("hero") else wide_max
+        if beat.get("impact"):
+            beat_max -= 0.5  # leave margin for camera shake offsets
         add_text_beat(
             beat["text"], frame_in, frame_out,
             scale=beat.get("scale", 1.0),
             y_offset=beat.get("y", 0),
             color=tuple(beat.get("color", [1, 0.97, 0.90])),
-            fps=a.fps, max_width=max_w,
+            fps=a.fps, max_width=beat_max,
             typewriter=beat.get("typewriter", True),
         )
         if beat.get("hero"):
